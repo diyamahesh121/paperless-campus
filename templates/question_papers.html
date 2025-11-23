@@ -1,0 +1,29 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Question Papers</h2>
+{% if user.role in ['teacher','admin'] %}
+<form method="post" enctype="multipart/form-data" class="form">
+  <label>Title<input type="text" name="title" required></label>
+  <label>Subject<input type="text" name="subject" required></label>
+  <label>Year<input type="number" name="year" min="1990" max="2100" required></label>
+  <label>File<input type="file" name="file" accept="application/pdf,.doc,.docx,.txt" required></label>
+  <button class="btn">Upload</button>
+</form>
+{% endif %}
+
+<table class="table">
+  <thead><tr><th>Title</th><th>Subject</th><th>Year</th><th>Uploaded By</th><th>File</th></tr></thead>
+  <tbody>
+    {% for q in items %}
+    <tr>
+      <td>{{ q.title }}</td>
+      <td>{{ q.subject }}</td>
+      <td>{{ q.year }}</td>
+      <td>{{ q.uploader_name or '—' }}</td>
+      <td><a class="btn" href="{{ url_for('files', relpath=q.file_path) }}" target="_blank">View/Download</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

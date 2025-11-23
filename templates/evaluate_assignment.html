@@ -1,0 +1,13 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Evaluate: {{ item.title }}</h2>
+<p>Student: {{ item.student_name }}</p>
+<p>Submitted: {{ item.submitted_at }}</p>
+<p><a class="btn" href="{{ url_for('files', relpath=item.file_path) }}" target="_blank">Open Submission</a></p>
+<form method="post" class="form">
+  <label>Score (0-100)<input type="number" name="score" min="0" max="100" required value="{{ item.score if item.score is not none else '' }}"></label>
+  <label>Feedback<textarea name="feedback" rows="4">{{ item.feedback or '' }}</textarea></label>
+  <button class="btn">Save</button>
+</form>
+{% endblock %}

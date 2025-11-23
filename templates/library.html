@@ -1,0 +1,29 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Digital Library</h2>
+{% if user.role in ['teacher','admin'] %}
+<form method="post" enctype="multipart/form-data" class="form">
+  <label>Title<input type="text" name="title" required></label>
+  <label>Category<input type="text" name="category" required placeholder="Reference Guide / Research Paper / ..."></label>
+  <label>File<input type="file" name="file" accept="application/pdf,.doc,.docx,.txt" required></label>
+  <button class="btn">Upload</button>
+</form>
+{% endif %}
+
+<table class="table">
+  <thead><tr><th>Title</th><th>Category</th><th>Uploaded By</th><th>Open</th></tr></thead>
+  <tbody>
+    {% for d in items %}
+    <tr>
+      <td>{{ d.title }}</td>
+      <td>{{ d.category }}</td>
+      <td>{{ d.uploader_name or '—' }}</td>
+      <td>
+        <a class="btn" href="{{ url_for('files', relpath=d.file_path) }}" target="_blank">Read</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

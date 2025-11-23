@@ -1,0 +1,36 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Assignments</h2>
+{% if user.role=='student' %}
+<form method="post" enctype="multipart/form-data" class="form">
+  <label>Title<input type="text" name="title" required></label>
+  <label>Course<input type="text" name="course" required></label>
+  <label>Description<textarea name="description" rows="3"></textarea></label>
+  <label>Due Date<input type="date" name="due_date"></label>
+  <label>File<input type="file" name="file" accept="application/pdf,.doc,.docx,.txt" required></label>
+  <button class="btn">Submit</button>
+</form>
+{% endif %}
+
+<table class="table">
+  <thead><tr><th>Title</th><th>Course</th><th>Student</th><th>Submitted</th><th>Score</th><th>File</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for a in items %}
+    <tr>
+      <td>{{ a.title }}</td>
+      <td>{{ a.course }}</td>
+      <td>{% if user.role in ['teacher','admin'] %}{{ a.student_name }}{% else %}You{% endif %}</td>
+      <td>{{ a.submitted_at }}</td>
+      <td>{{ a.score if a.score is not none else '—' }}</td>
+      <td><a class="btn" href="{{ url_for('files', relpath=a.file_path) }}" target="_blank">Open</a></td>
+      <td>
+        {% if user.role=='teacher' %}
+          <a class="btn" href="{{ url_for('evaluate_assignment', aid=a.id) }}">Evaluate</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

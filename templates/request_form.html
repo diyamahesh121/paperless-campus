@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if user.role=='admin' %}Requests Inbox{% else %}Submit a Request{% endif %}</h2>
+{% if user.role!='admin' %}
+<form method="post" class="form">
+  <label>Subject<input type="text" name="subject" required></label>
+  <label>Message<textarea name="body" rows="4" required></textarea></label>
+  <button type="submit" class="btn">Submit</button>
+</form>
+{% endif %}
+
+<table class="table">
+  <thead><tr><th>ID</th><th>Subject</th><th>Status</th><th>By</th><th>Created</th>{% if user.role=='admin' %}<th>Action</th>{% endif %}</tr></thead>
+  <tbody>
+    {% for r in items %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.subject }}</td>
+      <td>{{ r.status }}</td>
+      <td>{% if user.role=='admin' %}{{ r.user_name }}{% else %}You{% endif %}</td>
+      <td>{{ r.created_at }}</td>
+      {% if user.role=='admin' %}
+      <td>
+        <form method="post" action="{{ url_for('update_request_status', req_id=r.id) }}">
+          <select name="status">
+            <option value="open" {% if r.status=='open' %}selected{% endif %}>Open</option>
+            <option value="in_progress" {% if r.status=='in_progress' %}selected{% endif %}>In Progress</option>
+            <option value="closed" {% if r.status=='closed' %}selected{% endif %}>Closed</option>
+          </select>
+          <button class="btn">Update</button>
+        </form>
+      </td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

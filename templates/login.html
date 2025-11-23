@@ -1,0 +1,18 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Login</h2>
+<form method="post" class="form">
+  <label>Email<input type="email" name="email" required></label>
+  <label>Password<input type="password" name="password" required></label>
+  <button type="submit" class="btn">Login</button>
+</form>
+<div class="hint">
+  <p>Demo users:</p>
+  <ul>
+    <li>principal@campus.edu / admin123</li>
+    <li>teacher@campus.edu / teacher123</li>
+    <li>student@campus.edu / student123</li>
+  </ul>
+</div>
+{% endblock %}

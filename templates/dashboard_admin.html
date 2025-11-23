@@ -1,0 +1,13 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<p>Welcome, {{ user.name }}!</p>
+<ul class="cards">
+  <li><a href="{{ url_for('requests_page') }}">Manage Requests</a></li>
+  <li><a href="{{ url_for('appointments_page') }}">Manage Appointments</a></li>
+  <li><a href="{{ url_for('question_papers') }}">Question Papers</a></li>
+  <li><a href="{{ url_for('library') }}">Digital Library</a></li>
+  <li><a href="{{ url_for('assignments') }}">Assignments</a></li>
+</ul>
+{% endblock %}

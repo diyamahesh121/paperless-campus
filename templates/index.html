@@ -1,0 +1,10 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<section>
+  <h2>Welcome</h2>
+  <p>Paperless Campus is a demo app that digitizes campus workflows: requests, appointments, question papers, library, and assignments.</p>
+  <p>Login using the demo accounts to explore features.</p>
+  <a class="btn" href="{{ url_for('login') }}">Login</a>
+</section>
+{% endblock %}

@@ -1,0 +1,97 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Appointments</h2>
+{% if user.role=='student' %}
+<div class="grid-2">
+  <div>
+    <h3>Admin Slots</h3>
+    <ul>
+    {% for s in admin_slots %}
+      <li>
+        {{ s.date }} {{ s.start_time }}-{{ s.end_time }} with {{ s.owner_name }}
+        <form method="post" style="display:inline">
+          <input type="hidden" name="role" value="admin">
+          <input type="hidden" name="slot_id" value="{{ s.id }}">
+          <button class="btn">Book</button>
+        </form>
+      </li>
+    {% else %}
+      <li>No slots available</li>
+    {% endfor %}
+    </ul>
+  </div>
+  <div>
+    <h3>Teacher Slots</h3>
+    <ul>
+    {% for s in teacher_slots %}
+      <li>
+        {{ s.date }} {{ s.start_time }}-{{ s.end_time }} with {{ s.owner_name }}
+        <form method="post" style="display:inline">
+          <input type="hidden" name="role" value="teacher">
+          <input type="hidden" name="slot_id" value="{{ s.id }}">
+          <button class="btn">Book</button>
+        </form>
+      </li>
+    {% else %}
+      <li>No slots available</li>
+    {% endfor %}
+    </ul>
+  </div>
+</div>
+{% else %}
+<p>Appointments addressed to you:</p>
+<table class="table">
+  <thead><tr><th>ID</th><th>Requester</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for a in my_appts %}
+    <tr>
+      <td>{{ a.id }}</td>
+      <td>{{ a.requester_name }}</td>
+      <td>{{ a.date }}</td>
+      <td>{{ a.start_time }}-{{ a.end_time }}</td>
+      <td>{{ a.status }}</td>
+      <td>
+        <form method="post" action="{{ url_for('set_appt_status', appt_id=a.id) }}">
+          <select name="status">
+            <option value="booked" {% if a.status=='booked' %}selected{% endif %}>Booked</option>
+            <option value="completed" {% if a.status=='completed' %}selected{% endif %}>Completed</option>
+            <option value="cancelled" {% if a.status=='cancelled' %}selected{% endif %}>Cancelled</option>
+          </select>
+          <button class="btn">Update</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h3>Your Appointments</h3>
+<table class="table">
+  <thead><tr><th>ID</th><th>With</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for a in my_appts %}
+    <tr>
+      <td>{{ a.id }}</td>
+      {% if user.role=='student' %}
+        <td>{{ a.approver_name }}</td>
+      {% else %}
+        <td>{{ a.requester_name }}</td>
+      {% endif %}
+      <td>{{ a.date }}</td>
+      <td>{{ a.start_time }}-{{ a.end_time }}</td>
+      <td>{{ a.status }}</td>
+      <td>
+        {% if user.role=='student' %}
+        <form method="post" action="{{ url_for('set_appt_status', appt_id=a.id) }}">
+          <input type="hidden" name="status" value="cancelled">
+          <button class="btn danger">Cancel</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

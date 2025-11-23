@@ -1,0 +1,12 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Teacher Dashboard</h2>
+<p>Welcome, {{ user.name }}!</p>
+<ul class="cards">
+  <li><a href="{{ url_for('appointments_page') }}">View Appointments</a></li>
+  <li><a href="{{ url_for('question_papers') }}">Upload Question Papers</a></li>
+  <li><a href="{{ url_for('library') }}">Upload to Digital Library</a></li>
+  <li><a href="{{ url_for('assignments') }}">Evaluate Assignments</a></li>
+</ul>
+{% endblock %}
