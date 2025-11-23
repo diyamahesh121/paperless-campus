@@ -9,7 +9,7 @@ A sample full-stack web application showcasing **Python (Flask)** and **SQLite**
 - Digital library with online readable PDFs (reference guides, research papers)
 - Upload assessments/assignments; teachers can evaluate and score
 
-> Built to showcase SQL + Python + web development skills. Suitable for portfolio and GitHub.
+> 
 
 ## Tech Stack
 - **Backend**: Python, Flask
